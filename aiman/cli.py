@@ -26,7 +26,7 @@ def main() -> None:
         print("AI man is running.")
         print(f"Model: {settings.model}")
         print(f"Workspace: {workspace.root}")
-        print("Press Ctrl+C to stop. It will remember completed cycles.\\n")
+        print("Press Ctrl+C to stop. It will remember completed cycles.\n")
         cycle = 0
         while True:
             cycle += 1
@@ -38,16 +38,16 @@ def main() -> None:
                 print(f"Activity: {result['action']}")
                 if result["action_result"]:
                     print(f"Result: {result['action_result'][:1200]}")
-                print(f"Reflection: {result['reflection']}\\n")
+                print(f"Reflection: {result['reflection']}\n")
             except Exception as exc:
                 print(f"Cycle failed: {type(exc).__name__}: {exc}", file=sys.stderr)
             if args.once or (args.cycles and cycle >= args.cycles):
                 break
-            print(f"Next cycle in {interval} seconds.\\n", flush=True)
+            print(f"Next cycle in {interval} seconds.\n", flush=True)
             time.sleep(interval)
         print("AI man stopped.")
     except KeyboardInterrupt:
-        print("\\nAI man stopped. Persistent memory was retained.")
+        print("\nAI man stopped. Persistent memory was retained.")
     except Exception as exc:
         print(f"AI man could not start: {exc}", file=sys.stderr)
         raise SystemExit(1)
