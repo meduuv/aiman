@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiman"
+version = "0.1.0"
+description = "A bounded autonomous curiosity-driven agent powered by Grok"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.40.0",
+  "python-dotenv>=1.0.0"
+]
+
+[project.scripts]
+aiman = "aiman.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aiman*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
