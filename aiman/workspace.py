@@ -1,4 +1,3 @@
-import re
 from pathlib import Path
 
 
@@ -39,7 +38,7 @@ class Workspace:
         path.parent.mkdir(parents=True, exist_ok=True)
         if append and path.exists():
             with path.open("a", encoding="utf-8") as handle:
-                handle.write("\\n\\n" + content)
+                handle.write("\n\n" + content)
         else:
             path.write_text(content, encoding="utf-8")
         return path.relative_to(self.root).as_posix()
