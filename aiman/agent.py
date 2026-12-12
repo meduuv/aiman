@@ -49,7 +49,7 @@ class Agent:
         )
 
     def _parse(self, content: str) -> dict[str, Any]:
-        match = re.search(r"\\{.*\\}", content, re.DOTALL)
+        match = re.search(r"\{.*\}", content, re.DOTALL)
         if not match:
             raise ValueError("Grok returned no valid JSON object.")
         return json.loads(match.group(0))
@@ -61,11 +61,11 @@ class Agent:
             model=self.settings.model,
             instructions=SYSTEM_PROMPT,
             input=(
-                "Recent experiences, oldest first:\\n"
+                "Recent experiences, oldest first:\n"
                 + json.dumps(history, ensure_ascii=False)
-                + "\\nCurrent workspace files:\\n"
+                + "\nCurrent workspace files:\n"
                 + json.dumps(files, ensure_ascii=False)
-                + "\\nChoose your next independent activity. Use web search if it would help. "
+                + "\nChoose your next independent activity. Use web search if it would help. "
                 + "Return the required JSON object."
             ),
             tools=[{"type": "web_search"}],
