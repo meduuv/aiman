@@ -35,20 +35,16 @@ class Agent:
 
     def think(self) -> dict[str, Any]:
         history = self.memory.recent()
-        response = self.client.chat.completions.create(
+        response = self.client.responses.create(
             model=self.settings.model,
-            temperature=0.8,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {
-                    "role": "user",
-                    "content": "Recent experiences, oldest first:\n"
-                    + json.dumps(history, ensure_ascii=False)
-                    + "\nChoose what to explore next and return the required JSON.",
-                },
-            ],
+            instructions=SYSTEM_PROMPT,
+            input=(
+                "Recent experiences, oldest first:\n"
+                + json.dumps(history, ensure_ascii=False)
+                + "\nChoose what to explore next and return the required JSON."
+            ),
         )
-        content = response.choices[0].message.content or ""
+        content = response.output_text or ""
         match = re.search(r"\{.*\}", content, re.DOTALL)
         if not match:
             raise ValueError("Grok returned no valid JSON object.")
