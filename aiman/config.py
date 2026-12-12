@@ -9,8 +9,10 @@ from dotenv import load_dotenv
 class Settings:
     api_key: str
     model: str
+    home_dir: Path
+    workspace_dir: Path
     data_dir: Path
-    max_cycles: int
+    cycle_interval: int
     request_timeout: float
 
     @classmethod
@@ -22,16 +24,13 @@ class Settings:
         model = os.getenv("XAI_MODEL", "grok-4.7").strip()
         if not model:
             raise RuntimeError("XAI_MODEL cannot be empty.")
-        max_cycles = int(os.getenv("AIMAN_MAX_CYCLES", "5"))
-        timeout = float(os.getenv("AIMAN_REQUEST_TIMEOUT", "60"))
-        if not 1 <= max_cycles <= 50:
-            raise ValueError("AIMAN_MAX_CYCLES must be between 1 and 50.")
+        home = Path(os.getenv("AIMAN_HOME", str(Path.home() / "Desktop" / "AI-man"))).expanduser()
+        workspace = Path(os.getenv("AIMAN_WORKSPACE_DIR", str(home / "workspace"))).expanduser()
+        data = Path(os.getenv("AIMAN_DATA_DIR", str(home / "data"))).expanduser()
+        interval = int(os.getenv("AIMAN_CYCLE_INTERVAL", "45"))
+        timeout = float(os.getenv("AIMAN_REQUEST_TIMEOUT", "90"))
+        if not 5 <= interval <= 3600:
+            raise ValueError("AIMAN_CYCLE_INTERVAL must be between 5 and 3600 seconds.")
         if not 5 <= timeout <= 180:
             raise ValueError("AIMAN_REQUEST_TIMEOUT must be between 5 and 180 seconds.")
-        return cls(
-            api_key=api_key,
-            model=model,
-            data_dir=Path(os.getenv("AIMAN_DATA_DIR", "./data")).expanduser(),
-            max_cycles=max_cycles,
-            request_timeout=timeout,
-        )
+        return cls(api_key, model, home, workspace, data, interval, timeout)
