@@ -1,70 +1,68 @@
 # AI man
 
-An experimental autonomous agent designed to develop its own interests, explore information, create work, and reflect on experience.
+AI man is an experimental persistent autonomous agent powered by Grok. It chooses topics to investigate, uses Grok web search when useful, reflects on prior cycles, and creates notes inside its own Desktop workspace.
 
-This is a bounded autonomy system, not a claim of machine consciousness. Its internal affect and self-model are functional mechanisms; they do not establish subjective experience.
+Its simulated emotional states and self-model are functional software mechanisms, not evidence of subjective consciousness.
 
-## First milestone
+## What this version can do
 
-The initial implementation uses the xAI API with Grok as its only reasoning provider. It maintains local SQLite memory, selects curiosity-driven topics from its own recent experiences, and records reflections between cycles.
+- Run continuously in a terminal until Ctrl+C.
+- Choose its own research interests between cycles.
+- Use Grok's built-in web search when useful.
+- Remember completed experiences in SQLite across restarts.
+- Create, append, read, and list Markdown/text notes in its own workspace.
+- Keep its source repository separate from its generated workspace.
 
-## Safety model
+## Boundaries
 
-- No arbitrary host shell access.
-- No access to personal files or credentials beyond explicitly configured project data.
-- No automatic purchases, public posts, account changes, or irreversible external actions.
-- Bounded cycle count, request timeout, and local memory.
-- External capabilities must be added as explicit, separately reviewed tools.
-
-The first runtime only reasons and records reflections. It does not browse the internet, publish content, operate accounts, or execute generated code.
+The first runtime cannot execute generated code or arbitrary shell commands. It cannot access files outside its workspace, read personal credentials, control accounts, publish content, contact people, or spend money. These capabilities require separate integrations, permissions, and review. Web pages are treated as untrusted data.
 
 ## Requirements
 
+- Windows 10/11, macOS, or Linux
 - Python 3.11+
 - An xAI API key with API access
 
-## Setup
+## Windows setup
 
-Clone the repository, then create and activate a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-On Windows:
+Clone this repository somewhere convenient, then open its folder in Terminal:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+py -3.11 -m venv .venv
+.venv\\Scripts\\Activate.ps1
 Copy-Item .env.example .env
 ```
 
-On macOS or Linux:
+Open `.env`, add your xAI API key, save it, then run:
 
-```bash
-source .venv/bin/activate
-cp .env.example .env
-```
-
-Add your xAI API key to `.env`, then install and run:
-
-```bash
+```powershell
 pip install -e .
-aiman
+python -m unittest discover -s tests -v
+python -m aiman.cli
 ```
 
-The default model is `grok-4.7`. Set `XAI_MODEL` to another model available to your xAI API account if needed. API usage may incur charges under your xAI account.
+Or double-click `run.bat`. It creates the virtual environment, installs the package, and starts the terminal runtime. On first launch it creates `.env` and opens it for the API key.
 
-## Runtime
+## Workspace and memory
 
-The first version runs a finite number of cycles per invocation. It chooses what to explore from its own recent experiences and curiosity signals.
+By default, AI man's own files are kept separately from the source code:
 
-```bash
-aiman --cycles 3
-python -m unittest discover -s tests
+- `%USERPROFILE%\\Desktop\\AI-man\\workspace` - notes and projects it creates
+- `%USERPROFILE%\\Desktop\\AI-man\\data` - persistent SQLite memory
+
+Change these paths in `.env` if needed. The default cycle interval is 45 seconds.
+
+## Runtime options
+
+```powershell
+python -m aiman.cli
+python -m aiman.cli --once
+python -m aiman.cli --cycles 10
+python -m aiman.cli --interval 90
 ```
 
-Use Ctrl+C to stop a running session. Experiences are stored in `data/aiman.sqlite3`.
+Use Ctrl+C to stop. Completed experiences remain saved. Grok API and web-search tool usage may incur charges under your xAI account.
 
-## Project status
+## Status
 
-Early foundation. Browser exploration, controlled tools, richer self-modeling, and creator workflows are later milestones and are not enabled in this version.
+This is an early autonomous research-and-workspace runtime, not a general-purpose human-equivalent agent. Browser interaction, code execution, account integrations, creator workflows, and richer computer control are not included.
