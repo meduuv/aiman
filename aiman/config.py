@@ -19,7 +19,7 @@ class Settings:
         api_key = os.getenv("XAI_API_KEY", "").strip()
         if not api_key:
             raise RuntimeError("XAI_API_KEY is missing. Add it to .env or your environment.")
-        model = os.getenv("XAI_MODEL", "grok-4.1-fast").strip()
+        model = os.getenv("XAI_MODEL", "grok-4.7").strip()
         if not model:
             raise RuntimeError("XAI_MODEL cannot be empty.")
         max_cycles = int(os.getenv("AIMAN_MAX_CYCLES", "5"))
